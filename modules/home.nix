@@ -32,8 +32,7 @@
     # actually wired up (the home link mirrors the LD_PRELOAD choice).
     # Upstream is a `type = "file"` input (the .so itself); moon is a git
     # input with the .so at the repo root.
-    CR_UP="${cloudredirect}"
-    CR_MOON="${cloudredirect-moon}/cloud_redirect.so"
+   
     # flat key block to config.yaml. So always read the last occurrence.
     val() { grep "^$1:" "$CFG" | tail -1 | awk '{print $2}'; }
 
