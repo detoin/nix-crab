@@ -49,11 +49,6 @@
       url = "github:swwayps/luatools-moon";
       flake = false;
     };
-    steamnetsock = {
-      type = "file";
-      url = "https://github.com/yesyes0649/steamnetsock-patch/releases/latest/download/fix.so";
-      flake = false;
-    };
     steamidra = {
       type = "file";
       # Tag list, not releases/latest: that JSON embeds per-asset download
@@ -76,7 +71,6 @@
     lumen,
     luatools-moon,
     steamidra,
-    steamnetsock,
   }: {
     nixosModules.default = {
       imports = [
@@ -88,7 +82,7 @@
 
     homeModules.default = {
       imports = [
-        (import ./modules/home.nix {inherit sls-steam nix-flatpak steamnetsock;})
+        (import ./modules/home.nix {inherit sls-steam nix-flatpak;})
         ./modules/millennium-addons.nix
         (import ./modules/luatools-moon.nix {inherit lumen luatools-moon;})
         (import ./modules/steamidra.nix {inherit steamidra;})
