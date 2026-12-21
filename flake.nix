@@ -13,7 +13,7 @@
     # config.yaml's AdditionalApps.
     cloudredirect = {
       type = "file";
-      url = "https://github.com/Selectively11/CloudRedirect/releases/latest/download/cloud_redirect.so";
+      url = "https://raw.githubusercontent.com/swwayps/cloudredirect-moon/master/cloud_redirect_cli";
       flake = false;
     };
     # Optional hook for the LuaTools stack, opt-in via
