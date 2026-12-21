@@ -88,7 +88,7 @@
 
     homeModules.default = {
       imports = [
-        (import ./modules/home.nix {inherit sls-steam nix-flatpak steamnetsock cloudredirect cloudredirect-moon cloudredirect-cli;})
+        (import ./modules/home.nix {inherit sls-steam nix-flatpak steamnetsock;})
         ./modules/millennium-addons.nix
         (import ./modules/luatools-moon.nix {inherit lumen luatools-moon;})
         (import ./modules/steamidra.nix {inherit steamidra;})
