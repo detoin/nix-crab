@@ -1,7 +1,6 @@
 {
   sls-steam,
   nix-flatpak,
-  steamnetsock,
 }: {
   pkgs,
   lib,
@@ -338,7 +337,7 @@ in {
     };
 
     home.file = {
-      ".config/SLSsteam/tools/netsock/netsock.so".source = steamnetsock;
+      
       # The CloudRedirect app's prerequisite check stats
       # $XDG_DATA_HOME/SLSsteam/SLSsteam.so (the imperative h3adcr-b layout).
       # Nix keeps SLSsteam in the store, so without this link the app shows
