@@ -67,9 +67,6 @@
 
   outputs = {
     accela,
-    cloudredirect,
-    cloudredirect-moon,
-    cloudredirect-cli,
     millennium,
     nix-flatpak,
     nixpkgs,
