@@ -2,9 +2,6 @@
   sls-steam,
   nix-flatpak,
   steamnetsock,
-  cloudredirect,
-  cloudredirect-moon,
-  cloudredirect-cli,
 }: {
   pkgs,
   lib,
