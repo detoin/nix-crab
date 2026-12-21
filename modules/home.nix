@@ -13,19 +13,7 @@
 }: let
   slssteamPkg = sls-steam.packages.${pkgs.stdenv.hostPlatform.system}.sls-steam;
 
-  cloudredirectCli = pkgs.stdenv.mkDerivation {
-    pname = "cloud_redirect_cli";
-    version = "0.0.0";
-    src = cloudredirect-cli;
-    dontUnpack = true;
-    dontConfigure = true;
-    dontBuild = true;
-    installPhase = ''
-      runHook preInstall
-      install -Dm755 "$src" "$out/bin/cloud_redirect_cli"
-      runHook postInstall
-    '';
-  };
+  
 
   nixCrabStatus = pkgs.writeShellScriptBin "nix-crab-status" ''
     set -u
