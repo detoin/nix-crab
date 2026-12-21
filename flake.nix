@@ -81,7 +81,6 @@
     nixosModules.default = {
       imports = [
         (import ./modules/millennium.nix {inherit millennium;})
-        (import ./modules/cloudredirect.nix {inherit cloudredirect cloudredirect-moon;})
         (import ./modules/slssteam.nix {inherit sls-steam slsteam-moon;})
         ./modules/downgrade.nix
       ];
