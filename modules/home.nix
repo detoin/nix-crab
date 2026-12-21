@@ -320,10 +320,7 @@ in {
 
     services.flatpak = {
       packages = [
-        {
-          appId = "org.cloudredirect.CloudRedirect";
-          origin = "cloudredirect";
-        }
+       
       ];
       # The app's SLSsteam check follows ~/.local/share/SLSsteam/SLSsteam.so
       # (see home.file below) into the Nix store, so the sandbox has to see the
@@ -337,10 +334,6 @@ in {
           name = "flathub";
           location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
         }
-        {
-          name = "cloudredirect";
-          location = "https://raw.githubusercontent.com/Selectively11/CloudRedirect/refs/heads/gh-pages/cloudredirect.flatpakrepo";
-        }
       ];
     };
 
@@ -349,20 +342,16 @@ in {
       # The CloudRedirect app's prerequisite check stats
       # $XDG_DATA_HOME/SLSsteam/SLSsteam.so (the imperative h3adcr-b layout).
       # Nix keeps SLSsteam in the store, so without this link the app shows
-      # "SLSsteam: Not found" and refuses to deploy/update.
+      # "SLSsteam: Not found" and refuses bb558f6892a59951f0753c0c5b8b351704d32648to deploy/update.
       ".local/share/SLSsteam/SLSsteam.so".source = "${slssteamPkg}/SLSsteam.so";
-      ".local/share/CloudRedirect/cloud_redirect_lib".source =
-        "${cloudredirectCli}/bin/cloud_redirect_cli";
+      
       # Same deal for CloudRedirect's own deploy check: it stats
       # $XDG_DATA_HOME/CloudRedirect/cloud_redirect.so and reports "failed to
       # deploy" without it. Follow the same hook choice as the LD_PRELOAD in
       # modules/cloudredirect.nix so the app's status matches what is injected.
-      ".local/share/CloudRedirect/cloud_redirect.so".source =
-        if config.programs.nix-crab.cloudredirect.moon.enable
-        then "${cloudredirect-moon}/cloud_redirect.so"
-        else cloudredirect;
+     
     };
 
-    home.packages = [cloudredirectCli nixCrabStatus nixCrabUpdate];
+    home.packages = [ nixCrabStatus nixCrabUpdate];
   };
 }
